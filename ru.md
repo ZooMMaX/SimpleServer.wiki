@@ -56,6 +56,32 @@ public class AnnotatedStart {
 3. Метод, который реализует логику конечной точки, должен быть аннотирован `@Endpoint`.
 4. `@Endpoint` принимает четыре параметра: `path`, `httpMethod`, `statusCode` и `filterContentLength`. По умолчанию `httpMethod` равен `HttpMethod.GET`, `statusCode` равен 200, а `filterContentLength` равен -1.
 
+
+### С аннотациями и наследованием
+```java
+import ru.zoommax.SimpleServer;
+import ru.zoommax.next.Request;
+import ru.zoommax.next.Response;
+import ru.zoommax.next.annotation.Endpoint;
+import ru.zoommax.next.annotation.InitWebServer;
+import ru.zoommax.next.enums.HttpMethod;
+
+@InitWebServer(port = 12345, threads = 4)
+public class AnnotatedStartWithExtends extends SimpleServer {
+    public static void main(String[] args) {
+
+    }
+
+    @Endpoint(path = "/test", httpMethod = HttpMethod.GET, statusCode = 200, filterContentLength = -1)
+    public Response test(Request request) {
+        return Response.builder()
+                .bodyAsString(request.getBodyAsString())
+                .statusCode(200)
+                .build();
+    }
+}
+```
+
 ### Без аннотаций
 ```java
 import ru.zoommax.SimpleServer;
