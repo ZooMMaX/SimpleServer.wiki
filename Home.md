@@ -1,8 +1,8 @@
 # Welcome to SimpleServer Library!
 
-[Documentation in English](en.md)
+[Documentation in English](https://github.com/ZooMMaX/SimpleServer/wiki/en)
 
-[Документация на русском](ru.md)
+[Документация на русском](https://github.com/ZooMMaX/SimpleServer/wiki/ru)
 
 ## What is SimpleServer?
 
